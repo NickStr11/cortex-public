@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm sand palette */
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --ink-2: #3f3a36;
+      --ink-3: #57534e;
+      --muted: #8a857f;
+      --line: #ece8e1;
+      --line-strong: #d6d2cb;
+      --code-bg: #f4f1eb;
+      --code-ink: #2a2622;
+      --accent: #b45309;
+      --accent-soft: #fef6ed;
+
+      /* Semantic callouts */
+      --warn-bg: #fef6e0; --warn-border: #d97706; --warn-ink: #6b3a09;
+      --good-bg: #edf6ec; --good-border: #15803d; --good-ink: #14532d;
+      --info-bg: #eef3fb; --info-border: #2563eb; --info-ink: #1e3a8a;
+
+      /* Typography stacks */
+      --serif: 'Source Serif 4', 'Charter', Georgia, serif;
+      --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono:  'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    *::selection { background: rgba(180, 83, 9, 0.15); }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      font-feature-settings: "kern", "liga", "calt";
+      hanging-punctuation: first last;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-variation-settings: "opsz" 14;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-wrap: pretty;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .page {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 96px 32px 128px;
+    }
+
+    /* === META =================================================== */
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+    .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+
+    /* === HEADINGS =============================================== */
+    h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 44px;
+      font-variation-settings: "opsz" 36;
+      line-height: 1.1;
+      letter-spacing: -0.022em;
+      margin: 0 0 24px;
+      color: var(--ink);
+      text-wrap: balance;
+      hyphens: none;
+    }
+
+    .lede {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-variation-settings: "opsz" 22;
+      line-height: 1.5;
+      color: var(--ink-2);
+      font-weight: 400;
+      margin: 0 0 80px;
+      text-wrap: pretty;
+      hyphens: none;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 28px;
+      font-variation-settings: "opsz" 28;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 80px 0 16px;
+      color: var(--ink);
+      text-wrap: balance;
+      hyphens: none;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h2 + p, h2 + ol, h2 + ul, h2 + .callout, h2 + .glossary { margin-top: 0; }
+
+    h3 {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.35;
+      margin: 40px 0 12px;
+      color: var(--ink);
+      text-wrap: balance;
+      hyphens: none;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 32px 0 8px;
+    }
+
+    /* === BODY =================================================== */
+    p { margin: 0 0 20px; hyphens: none; }
+    p strong, li strong { color: var(--ink); font-weight: 600; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.28);
+      transition: border-color 0.15s, background 0.15s;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    a:hover { border-bottom-color: var(--accent); background: rgba(180, 83, 9, 0.05); }
+
+    /* === LISTS ================================================== */
+    ol, ul { margin: 0 0 24px; padding-left: 28px; }
+    li { margin-bottom: 10px; }
+    li > ul, li > ol { margin-top: 10px; margin-bottom: 12px; }
+    ul li::marker { color: var(--muted); }
+    ol li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* === CODE =================================================== */
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 22px;
+      overflow-x: auto;
+      margin: 0 0 24px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--code-ink);
+    }
+    pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: inherit; }
+
+    /* === CALLOUTS =============================================== */
+    .callout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin: 28px 0;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--warn-ink);
+    }
+    .callout svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; stroke: var(--warn-ink); }
+    .callout p { margin: 0; color: var(--warn-ink); font-family: var(--sans); }
+    .callout p + p { margin-top: 8px; }
+    .callout strong { color: var(--warn-ink); }
+    .callout code { background: rgba(107, 58, 9, 0.08); border-color: rgba(107, 58, 9, 0.18); color: var(--warn-ink); }
+
+    .callout.good { border-color: var(--good-border); background: var(--good-bg); color: var(--good-ink); }
+    .callout.good svg { stroke: var(--good-ink); }
+    .callout.good p, .callout.good strong { color: var(--good-ink); }
+    .callout.good code { background: rgba(20, 83, 45, 0.08); border-color: rgba(20, 83, 45, 0.18); color: var(--good-ink); }
+
+    .callout.info { border-color: var(--info-border); background: var(--info-bg); color: var(--info-ink); }
+    .callout.info svg { stroke: var(--info-ink); }
+    .callout.info p, .callout.info strong { color: var(--info-ink); }
+    .callout.info code { background: rgba(30, 58, 138, 0.08); border-color: rgba(30, 58, 138, 0.18); color: var(--info-ink); }
+
+    /* === STEPS ================================================== */
+    .steps { list-style: none; padding: 0; margin: 32px 0; counter-reset: step; }
+    .steps > li {
+      position: relative;
+      padding: 0 0 28px 56px;
+      margin-bottom: 0;
+      border-left: 1px solid var(--line);
+      margin-left: 16px;
+    }
+    .steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .steps > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: -16px;
+      top: -6px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps .step-title {
+      display: block;
+      font-family: var(--sans);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      text-wrap: balance;
+    }
+
+    /* === GLOSSARY =============================================== */
+    .glossary {
+      margin: 24px 0;
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .glossary dl { margin: 0; }
+    .glossary dt {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-top: 16px;
+    }
+    .glossary dt:first-child { margin-top: 0; }
+    .glossary dd {
+      margin: 4px 0 0;
+      color: var(--ink-2);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    /* === RECOMMENDATION ========================================= */
+    .recommendation {
+      margin: 56px 0;
+      padding: 32px 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .recommendation h4 { margin: 0 0 12px; color: var(--accent); }
+    .recommendation p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    /* === DIVIDERS / FOOTER ====================================== */
+    .section-divider { border: 0; border-top: 1px solid var(--line); margin: 88px auto; width: 56px; }
+    footer {
+      margin-top: 96px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* === MOBILE ================================================= */
+    @media (max-width: 640px) {
+      .page { padding: 56px 22px 88px; }
+      h1 { font-size: 32px; }
+      .lede { font-size: 18px; margin-bottom: 56px; }
+      h2 { font-size: 22px; margin-top: 56px; }
+      h3 { font-size: 16px; }
+      body { font-size: 17px; }
+      pre { font-size: 12.5px; padding: 14px 16px; }
+      .recommendation { padding: 22px 24px; }
+      .recommendation p { font-size: 17px; }
+      .glossary { padding: 20px 22px; }
+      .steps > li { padding-left: 48px; }
+    }
+
+    /* === PRINT (battle-tested rules — see SKILL.md) ============= */
+    @media print {
+      body { background: white; font-size: 11pt; line-height: 1.55; orphans: 4; widows: 4; }
+      /* Sticky footer on last page — kills the dead space below footer */
+      .page {
+        padding: 28px 36px;
+        max-width: none;
+        min-height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+      }
+      .page > footer { margin-top: auto; padding-top: 24px; }
+      a { color: var(--ink); border-bottom: none; }
+
+      /* Compact vertical rhythm */
+      h1 { font-size: 26pt; margin-bottom: 12px; }
+      .lede { font-size: 13pt; margin-bottom: 28px; }
+      h2 { font-size: 18pt; margin: 28px 0 12px; break-after: avoid; break-before: auto; }
+      h3 { font-size: 12pt; margin: 18px 0 8px; break-after: avoid; }
+      h4 { margin: 16px 0 6px; }
+      p { margin: 0 0 12px; orphans: 4; widows: 4; }
+
+      /* Tight dividers — kill giant gaps before h2 */
+      .section-divider { margin: 24px auto; }
+      hr.section-divider + h2 { margin-top: 16px; }
+
+      /* Only short blocks stay atomic — large blocks must split */
+      .callout, .recommendation { break-inside: avoid; page-break-inside: avoid; }
+      /* section-divider перед карточкой-recommendation лишний — recommendation сам визуально отделён */
+      .section-divider:has(+ .recommendation) { display: none; }
+      hr.section-divider:last-of-type { display: none; }
+
+      /* Compact step spacing in print so Edge fits more per page */
+      .steps { margin: 18px 0; }
+      .steps > li { padding-bottom: 14px; break-inside: auto; }
+      .steps > li:last-child { padding-bottom: 0; }
+      .steps .step-title { break-after: avoid; page-break-after: avoid; margin-bottom: 6px; }
+
+      /* Tight glossary */
+      .glossary { padding: 18px 22px; break-inside: auto; }
+      .glossary dt { break-after: avoid; page-break-after: avoid; margin-top: 10px; }
+      .glossary dd { break-before: avoid; page-break-before: avoid; margin: 2px 0 0; font-size: 14px; }
+
+      /* Last paragraph protection — use widows, not break-inside */
+      .last-para { orphans: 4; widows: 4; }
+
+      pre { white-space: pre-wrap; word-break: break-word; }
+      ol, ul { margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+
+    <!-- =============================================
+         META — крошки документа
+         ============================================= -->
+    <div class="meta">
+      <span>{{TYPE}}</span>
+      <span class="dot"></span>
+      <span>{{DATE}}</span>
+      <span class="dot"></span>
+      <span>{{AUDIENCE}}</span>
+    </div>
+
+    <!-- =============================================
+         H1 — короткий, balance, не длиннее 60 chars
+         ============================================= -->
+    <h1>{{H1_TITLE}}</h1>
+
+    <!-- =============================================
+         LEDE — вступление 2-3 предложения
+         ============================================= -->
+    <p class="lede">{{LEDE_PARAGRAPH_2_3_SENTENCES}}</p>
+
+    <!-- =============================================
+         H2 — раздел
+         ============================================= -->
+    <h2>{{SECTION_TITLE}}</h2>
+    <p>{{PARAGRAPH}}</p>
+
+    <!-- =============================================
+         CALLOUT — три типа
+         (default = warning yellow, .good = green, .info = blue)
+         ============================================= -->
+    <div class="callout">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <p><strong>Внимание:</strong> {{WARNING_TEXT}}.</p>
+    </div>
+
+    <div class="callout good">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <p>{{GOOD_NEWS_TEXT}}.</p>
+    </div>
+
+    <div class="callout info">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <p>{{INFO_TEXT}}.</p>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- =============================================
+         GLOSSARY — словарь терминов
+         ============================================= -->
+    <h2>Словарь — что значат все эти слова</h2>
+    <div class="glossary">
+      <dl>
+        <dt>{{TERM_1}}</dt>
+        <dd>{{DEFINITION_1}}</dd>
+
+        <dt>{{TERM_2}}</dt>
+        <dd>{{DEFINITION_2}}</dd>
+      </dl>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- =============================================
+         STEPS — пошаговые шаги
+         ============================================= -->
+    <h2>Пошаговый план</h2>
+
+    <ol class="steps">
+      <li>
+        <span class="step-title">{{STEP_1_TITLE}}</span>
+        <p>{{STEP_1_DESCRIPTION}}</p>
+      </li>
+
+      <li>
+        <span class="step-title">{{STEP_2_TITLE}}</span>
+        <p>{{STEP_2_DESCRIPTION}}</p>
+        <ul>
+          <li>{{SUB_BULLET_1}}</li>
+          <li>{{SUB_BULLET_2}}</li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="step-title">{{STEP_3_TITLE}}</span>
+        <p>{{STEP_3_DESCRIPTION}}</p>
+        <pre><code>{{CODE_BLOCK_IF_NEEDED}}</code></pre>
+      </li>
+    </ol>
+
+    <hr class="section-divider" />
+
+    <!-- =============================================
+         TROUBLESHOOTING — раздел «Если что-то пошло не так»
+         ============================================= -->
+    <h2>Если на каком-то шаге затупил</h2>
+
+    <h3>{{PROBLEM_1}}</h3>
+    <p>{{SOLUTION_1}}</p>
+
+    <h3>{{PROBLEM_2}}</h3>
+    <p>{{SOLUTION_2}}</p>
+
+    <hr class="section-divider" />
+
+    <!-- =============================================
+         RECOMMENDATION — выделенный главный совет
+         ============================================= -->
+    <div class="recommendation">
+      <h4>Что должно получиться</h4>
+      <p>{{FINAL_OUTCOME_DESCRIPTION}}.</p>
+    </div>
+
+    <!-- =============================================
+         CLOSING — личное обращение, последний параграф
+         с class="last-para" чтобы не оторвался
+         ============================================= -->
+    <h2>{{CLOSING_SECTION_TITLE}}</h2>
+    <p>{{CLOSING_PARAGRAPH}}.</p>
+
+    <p class="last-para">{{FINAL_PARAGRAPH_LONG_ENOUGH_TO_NOT_ORPHAN}}.</p>
+
+    <!-- =============================================
+         FOOTER
+         ============================================= -->
+    <footer>
+      <span>{{FOOTER_LEFT}}</span>
+      <span>{{DATE}} · {{FOOTER_RIGHT}}</span>
+    </footer>
+  </article>
+</body>
+</html>
